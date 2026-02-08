@@ -1,0 +1,11 @@
+project:
+  name: Spec-Driven Todo AI
+  description: >
+    A spec-driven, AI-native todo application built incrementally
+    using specifications before implementation.
+  owner: Abdul Basit
+  hackathon: Hackathon II – Spec-Driven Development
+rules:
+  - No implementation before specification
+  - Every feature must have a written spec
+  - AI assistants must follow specs strictly
