@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Spec-Driven Todo AI
 
-## Getting Started
+A full-stack AI-powered todo application built using **Spec-Driven Development** methodology — where every feature is specified before any code is written. Built with a FastAPI backend, Next.js frontend, AI integration, and Docker containerization.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What makes this different
+
+Most projects jump straight to code. This one follows a strict **Project Constitution**: no implementation is allowed without an approved specification. AI tools are constrained to follow written specs — they cannot invent features or make assumptions outside the spec.
+
+This approach mirrors real-world software engineering practices used in professional teams.
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Next.js + TypeScript + Tailwind CSS |
+| Backend | FastAPI + Python |
+| Database | SQLite (`todo.db`) + `create_db.py` setup |
+| AI layer | `ai/` module — AI-powered task logic |
+| Containerization | Docker + Docker Compose |
+| Spec docs | `CONSTITUTION.md`, `CLAUDE.md`, `overview.md` |
+
+---
+
+## Project architecture
+
+```
+spec-driven-todo-ai/
+├── ai/              # AI logic and integrations
+├── components/      # Next.js UI components
+├── core/            # Core backend logic
+├── models/          # Data models
+├── routers/         # FastAPI route handlers
+├── schemas/         # Pydantic schemas
+├── services/        # Business logic layer
+├── types/           # TypeScript type definitions
+├── lib/             # Shared utilities
+├── phase1/          # Phase 1 implementation
+├── main.py          # FastAPI app entry point
+├── create_db.py     # Database initialization
+├── dockerfile       # Docker image definition
+├── docker-compose.yml  # Multi-container setup
+├── CONSTITUTION.md  # Project rules and principles
+└── CLAUDE.md        # AI collaboration spec
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Spec-Driven Development methodology
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project follows 5 strict principles from `CONSTITUTION.md`:
 
-## Learn More
+1. **Specifications come before code** — features are fully specified first
+2. **Phase-based development** — each phase completed before moving to next
+3. **AI tools follow written specs** — no assumptions or invented features
+4. **Simplicity over over-engineering** — minimal, readable code
+5. **Every feature must be testable and demoable**
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Local setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Clone the repo
+git clone https://github.com/Abs-17/spec-driven-todo-ai.git
+cd spec-driven-todo-ai
 
-## Deploy on Vercel
+# Backend setup
+pip install -r requirements.txt
+python create_db.py
+uvicorn main:app --reload
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Frontend setup
+npm install
+npm run dev
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Or run everything with Docker
+docker-compose up --build
+```
+
+---
+
+## What I learned
+
+- Spec-driven development: writing specifications before writing code
+- Building a proper FastAPI backend with routers, schemas, services, and models separation
+- Full-stack development with Next.js (TypeScript) + FastAPI (Python)
+- Docker and Docker Compose for containerized deployment
+- Integrating AI functionality into a structured application
+- Professional project organization and documentation practices
